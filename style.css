@@ -91,3 +91,6 @@ footer{background:transparent;padding-bottom:250px}
 .hero+main>section:first-child{margin-top:30px}
 .btn{border-radius:40px;background:#10142acc;color:var(--paper);border:1px solid #7fbf7a;padding:10px 30px}
 .btn:hover{background:#2c4a32;box-shadow:0 0 18px #7fbf7a66}
+
+/* upright gravestones */
+.grave{rotate:0deg}
