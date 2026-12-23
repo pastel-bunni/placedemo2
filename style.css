@@ -80,10 +80,8 @@ footer{background:transparent;padding-bottom:250px}
 .grave{width:96px;padding:20px 6px 8px;font-size:1.05rem}
 
 .fade{opacity:0}
-.fade.seen{animation:materialise 1.4s ease-out both}
+.fade.seen{animation:materialise .6s ease-out both}
 @keyframes materialise{
-  0%{opacity:0;translate:0 35px;filter:blur(10px)}
-  40%{opacity:.7}
-  50%{opacity:.25}
+  0%{opacity:0;translate:0 20px;filter:blur(6px)}
   100%{opacity:1;translate:0 0;filter:blur(0)}
 }
