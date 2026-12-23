@@ -93,12 +93,12 @@ footer{background:transparent;padding-bottom:250px}
 
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
-.cards>a,.cards>div:not(.ph),.cards>blockquote,.cards>:nth-child(even){rotate:0deg;border-radius:10px;padding:30px 24px;border:1px solid #c5952f88;outline:1px solid #c5952f55;outline-offset:-8px;background:#1b1624e6;box-shadow:0 8px 24px #0008}
+.cards>a,.cards>div:not(.ph),.cards>blockquote,.cards>:nth-child(even):not(.ph){rotate:0deg;border-radius:10px;padding:30px 24px;border:1px solid #c5952f88;outline:1px solid #c5952f55;outline-offset:-8px;background:#1b1624e6;box-shadow:0 8px 24px #0008}
 .cards>a:hover{border-color:#f0cf6e;outline-color:#f0cf6e}
 .cards>a:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
 
 main:not(.top) .ph{rotate:.8deg}
-.cards>a,.cards>div:not(.ph),.cards>blockquote,.cards>:nth-child(even),.story,details,table,form,input,select{
+.cards>a,.cards>div:not(.ph),.cards>blockquote,.cards>:nth-child(even):not(.ph),.story,details,table,form,input,select{
  color:#2e1f0e;border:0;outline:0;border-radius:3px;
  background:radial-gradient(ellipse at 20% 15%,#f6e8c3 0,transparent 55%),radial-gradient(ellipse at 85% 80%,#c9a76a88 0,transparent 45%),#e3cc96;
  box-shadow:inset 0 0 28px #8a5a2399,inset 0 0 4px #5c3a12,0 8px 22px #000a}
@@ -109,3 +109,6 @@ th,td{border-bottom-color:#8a5a2366}
 .cards>a:hover{box-shadow:inset 0 0 28px #8a5a2399,0 0 24px #f0cf6eaa}
 
 @media(min-width:601px){.r1{grid-column:3;grid-row:1 / span 2}}
+
+.cards>a:hover{filter:brightness(1.1)}
+.cards>a:focus-visible{box-shadow:inset 0 0 0 10px var(--flame)}
