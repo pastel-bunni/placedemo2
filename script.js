@@ -99,3 +99,19 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 document.addEventListener('animationend', e => {
   if (e.animationName === 'materialise') e.target.classList.remove('fade', 'seen');
 });
+
+const jag = () => (Math.random() * 7).toFixed(1) + 'px';
+document.querySelectorAll('.cards>:not(.ph), .story, details, table, form').forEach(el => {
+  const top = [], right = [], bottom = [], left = [];
+  for (let i = 0; i <= 24; i++) {
+    const at = (i / 24 * 100).toFixed(1) + '%';
+    const back = (100 - i / 24 * 100).toFixed(1) + '%';
+    top.push(`${at} ${jag()}`);
+    bottom.push(`${back} calc(100% - ${jag()})`);
+    if (i > 0 && i < 24) {
+      right.push(`calc(100% - ${jag()}) ${at}`);
+      left.push(`${jag()} ${back}`);
+    }
+  }
+  el.style.clipPath = `polygon(${[...top, ...right, ...bottom, ...left]})`;
+});
