@@ -89,7 +89,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
       watcher.unobserve(e.target);
     });
   });
-  document.querySelectorAll('.hero h1, .hero p, main h1, main h2:not(#who), main>p, section>p, .cards>*, .ph, .plan, table, details, form, .story')
+  document.querySelectorAll('.hero h1, .hero p, .hero .btn, main h1, main h2:not(#who), main>p, section>p, .cards>*, .ph, .plan, table, details, form, .story')
     .forEach(el => { el.classList.add('fade'); watcher.observe(el); });
 
   // replay when something new loads
@@ -100,3 +100,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
   }));
   if (form) form.addEventListener('submit', () => appear(document.getElementById('done')));
 }
+
+// tidy up after each fade so hover effects still work
+document.addEventListener('animationend', e => {
+  if (e.animationName === 'materialise') e.target.classList.remove('fade', 'seen');
+});
