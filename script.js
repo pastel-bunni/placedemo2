@@ -30,3 +30,29 @@ if (form) {
     done.textContent = 'Booked, ' + form.who.value + '. The ghosts are expecting you. (Demo only, nothing was sent.)';
   };
 }
+
+function add(parent, tag, cls, text = '') {
+  const el = document.createElement(tag);
+  el.className = cls;
+  el.textContent = text;
+  parent.append(el);
+  return el;
+}
+add(document.body, 'div', 'web left');
+add(document.body, 'div', 'web right');
+add(document.body, 'div', 'fog');
+[18, 34, 55].forEach((top, i) => {
+  const bat = add(document.body, 'div', 'bat');
+  bat.style.top = top + '%';
+  bat.style.animationDelay = i * 5 + 's, 0s';
+});
+const ghost = add(document.body, 'button', 'ghost');
+ghost.setAttribute('aria-label', 'Shoo the ghost');
+ghost.onclick = () => ghost.classList.add('boo');
+
+const hero = document.querySelector('.hero');
+if (hero) {
+  add(hero, 'div', 'eyes').style.left = '8%';
+  add(hero, 'div', 'grave', 'R.I.P.').style.left = '2%';
+  add(hero, 'div', 'grave', 'STEVE').style.right = '3%';
+}
