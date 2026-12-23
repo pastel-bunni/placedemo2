@@ -31,7 +31,6 @@ if (form) {
   };
 }
 
-// haunted extras
 function add(parent, tag, cls, text = '') {
   const el = document.createElement(tag);
   el.className = cls;
@@ -51,7 +50,6 @@ const ghost = add(document.body, 'button', 'ghost');
 ghost.setAttribute('aria-label', 'Shoo the ghost');
 ghost.onclick = () => ghost.classList.add('boo');
 
-// scenery pinned to the bottom of the screen
 const scene = add(document.body, 'div', 'scene');
 const keep = document.querySelector('.keep') || add(scene, 'div', 'keep');
 while (keep.children.length < 5) add(keep, 'i', '');
@@ -60,7 +58,6 @@ scene.append(keep);
 add(scene, 'div', 'grave', 'R.I.P.').style.left = '2%';
 add(scene, 'div', 'grave', 'STEVE').style.right = '3%';
 
-// eyes open somewhere new, stare, then vanish
 function haunt(eyes) {
   setTimeout(() => {
     const side = Math.random() < 0.5 ? 'left' : 'right';
@@ -75,11 +72,10 @@ function haunt(eyes) {
   }, 1000 + Math.random() * 5000);
 }
 
-// spooky fade ins
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
   const appear = el => {
     el.classList.remove('seen');
-    void el.offsetWidth; // restarts the animation
+    void el.offsetWidth;
     el.classList.add('fade', 'seen');
   };
   const watcher = new IntersectionObserver(entries => {
@@ -92,7 +88,6 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
   document.querySelectorAll('.hero h1, .hero p, .hero .btn, main h1, main h2:not(#who), main>p, section>p, .cards>*, .ph, .plan, table, details, form, .story')
     .forEach(el => { el.classList.add('fade'); watcher.observe(el); });
 
-  // replay when something new loads
   const story = document.querySelector('.story');
   rooms.forEach(room => room.addEventListener('click', () => {
     story.style.animationDelay = '0s';
@@ -101,7 +96,6 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
   if (form) form.addEventListener('submit', () => appear(document.getElementById('done')));
 }
 
-// tidy up after each fade so hover effects still work
 document.addEventListener('animationend', e => {
   if (e.animationName === 'materialise') e.target.classList.remove('fade', 'seen');
 });
