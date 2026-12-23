@@ -84,7 +84,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
   };
   const watcher = new IntersectionObserver(entries => {
     entries.filter(e => e.isIntersecting).forEach((e, i) => {
-      e.target.style.animationDelay = i * 0.15 + 's';
+      e.target.style.animationDelay = i * 0.06 + 's';
       e.target.classList.add('seen');
       watcher.unobserve(e.target);
     });
