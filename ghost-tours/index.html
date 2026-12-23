@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghost tours | Placeholder Castle</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=IM+Fell+English:ital@0;1&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<button class="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav id="menu"><a href="../">Home</a><a href="../rooms/">The rooms</a><a href="../ghost-tours/" aria-current=page>Ghost tours</a><a href="../visit/">Plan your visit</a></nav>
+<main class="top"><h1>Ghost tours</h1><div class="cards"><div><h3>Lantern walk</h3><p>7pm Fridays. One hour, gentle chills.</p><p class="price">£14 each</p></div><div><h3>Midnight vigil</h3><p>11pm Saturdays, ages 18+. Three hours and hot drinks.</p><p class="price">£32 each</p></div><div><h3>Little ghosts</h3><p>2pm Sundays. Daylight, riddles and Steve.</p><p class="price">£8 each</p></div></div>
+<section><h2>Book your place</h2><form id="book">
+<label>Your name<input name="who" required autocomplete="name"></label>
+<label>Tour<select name="tour"><option value="14">Lantern walk</option><option value="32">Midnight vigil</option><option value="8">Little ghosts</option></select></label>
+<label>Date<input type="date" name="date" required></label>
+<label>People<input type="number" name="people" min="1" max="12" value="2" required></label>
+<p class="price" id="total"></p><button class="btn">Book tour</button>
+<p id="done" role="status"></p></form></section></main>
+<footer><p>Questions, or seen something? <a href="mailto:pastel.bunni94@gmail.com">pastel.bunni94@gmail.com</a></p><p>© 2026 Placeholder Castle ~ portfolio entry, no real ghosts</p><p><a href="#">Back to top</a></p></footer>
+<script src="../script.js"></script>
+</body>
+</html>
