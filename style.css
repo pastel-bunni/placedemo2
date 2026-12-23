@@ -39,7 +39,6 @@ footer{padding:40px 20px;background:#070914;color:var(--mist)}
 @media(max-width:600px){.plan{grid-template-columns:1fr 1fr}.r0,.r4{grid-column:span 1}.moon{width:60px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* haunted extras */
 :root{--night:#0b0d14;--stone:#211c2c;--flame:#e8a23d}
 body{background:var(--night) linear-gradient(var(--night),#1a2320) fixed}
 h1,h2{font-family:Creepster,"Grenze Gotisch",cursive;font-weight:400;letter-spacing:.04em}
@@ -91,3 +90,16 @@ footer{background:transparent;padding-bottom:250px}
 .btn:hover{background:#2c4a32;box-shadow:0 0 18px #7fbf7a66}
 
 .grave{rotate:0deg}
+
+main:not(.top) .ph{position:relative;rotate:0deg;width:min(640px,100%);min-height:400px;margin:50px auto 0;border:38px solid transparent;border-radius:4px;
+ background:
+  linear-gradient(#1a1410,#2a1d14) padding-box,
+  radial-gradient(circle,#fff0b0 0 2px,#b8892c 4px,#5c3d0e 7px,transparent 8px) 0 0/19px 19px border-box,
+  linear-gradient(135deg,#6e4a12,#e9c35a 18%,#fff3bd 28%,#a87a22 45%,#f0cf6e 65%,#7a5316 82%,#d9ac45) border-box;
+ box-shadow:0 0 0 3px #4a300a,0 0 0 8px #d9ac45,0 0 0 10px #fff0b0,0 0 0 13px #6e4a12,0 18px 40px #000c,inset 0 0 0 3px #4a300a,inset 0 0 0 8px #e9c35a,inset 0 0 0 10px #6e4a12,inset 0 0 35px #000}
+main:not(.top) .ph::before{content:"";position:absolute;inset:-48px;pointer-events:none;
+ --r:radial-gradient(circle closest-side,#7a5316 0 18%,#fff3bd 24%,#c5952f 45%,#6e4a12 52%,#f0cf6e 62%,#a87a22 90%,transparent 100%);
+ background:var(--r) 0 0,var(--r) 100% 0,var(--r) 0 100%,var(--r) 100% 100%,var(--r) 50% 100%;background-size:64px 64px;background-repeat:no-repeat}
+main:not(.top) .ph::after{content:"The Castle";position:absolute;top:-50px;left:50%;translate:-50%;white-space:nowrap;padding:4px 28px;
+ font:700 1.3rem "Grenze Gotisch",serif;color:#3a2606;background:linear-gradient(#fff3bd,#c5952f);border:3px double #6e4a12;border-radius:50% 50% 12px 12px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
