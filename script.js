@@ -31,6 +31,7 @@ if (form) {
   };
 }
 
+// haunted extras
 function add(parent, tag, cls, text = '') {
   const el = document.createElement(tag);
   el.className = cls;
@@ -50,9 +51,52 @@ const ghost = add(document.body, 'button', 'ghost');
 ghost.setAttribute('aria-label', 'Shoo the ghost');
 ghost.onclick = () => ghost.classList.add('boo');
 
-const hero = document.querySelector('.hero');
-if (hero) {
-  add(hero, 'div', 'eyes').style.left = '8%';
-  add(hero, 'div', 'grave', 'R.I.P.').style.left = '2%';
-  add(hero, 'div', 'grave', 'STEVE').style.right = '3%';
+// scenery pinned to the bottom of the screen
+const scene = add(document.body, 'div', 'scene');
+const keep = document.querySelector('.keep') || add(scene, 'div', 'keep');
+while (keep.children.length < 5) add(keep, 'i', '');
+scene.append(keep);
+[1, 2, 3, 4].forEach(() => haunt(add(scene, 'div', 'eyes')));
+add(scene, 'div', 'grave', 'R.I.P.').style.left = '2%';
+add(scene, 'div', 'grave', 'STEVE').style.right = '3%';
+
+// eyes open somewhere new, stare, then vanish
+function haunt(eyes) {
+  setTimeout(() => {
+    const side = Math.random() < 0.5 ? 'left' : 'right';
+    eyes.style.left = eyes.style.right = 'auto';
+    eyes.style[side] = 3 + Math.random() * 25 + '%';
+    eyes.style.bottom = 50 + Math.random() * 150 + 'px';
+    eyes.classList.add('open');
+    setTimeout(() => {
+      eyes.classList.remove('open');
+      haunt(eyes);
+    }, 1000 + Math.random() * 3000);
+  }, 1000 + Math.random() * 5000);
+}
+
+// spooky fade ins
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  const appear = el => {
+    el.classList.remove('seen');
+    void el.offsetWidth; // restarts the animation
+    el.classList.add('fade', 'seen');
+  };
+  const watcher = new IntersectionObserver(entries => {
+    entries.filter(e => e.isIntersecting).forEach((e, i) => {
+      e.target.style.animationDelay = i * 0.15 + 's';
+      e.target.classList.add('seen');
+      watcher.unobserve(e.target);
+    });
+  });
+  document.querySelectorAll('.hero h1, .hero p, main h1, main h2:not(#who), main>p, section>p, .cards>*, .ph, .plan, table, details, form, .story')
+    .forEach(el => { el.classList.add('fade'); watcher.observe(el); });
+
+  // replay when something new loads
+  const story = document.querySelector('.story');
+  rooms.forEach(room => room.addEventListener('click', () => {
+    story.style.animationDelay = '0s';
+    appear(story);
+  }));
+  if (form) form.addEventListener('submit', () => appear(document.getElementById('done')));
 }
