@@ -1,0 +1,39 @@
+:root{--night:#10142a;--stone:#242a45;--mist:#a9b4d6;--paper:#ece6d6;--flame:#ffb347}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night) linear-gradient(var(--night),#1c1f3d) fixed;color:var(--paper);font:1.15rem/1.65 "IM Fell English",Georgia,serif;text-align:center}
+h1,h2,h3,.btn,.menuBtn,nav a,.room{font-family:"Grenze Gotisch",serif;font-weight:700;line-height:1.1}
+h1{font-size:clamp(3rem,10vw,6.5rem);margin:0 0 .3em}h2{font-size:2.3rem}h3{font-size:1.6rem;margin:0}
+a{color:var(--flame)}
+main{max-width:920px;margin:auto;padding:0 20px}main.top{padding-top:90px}section{margin:70px 0}
+.menuBtn{position:fixed;top:14px;right:14px;z-index:3;font-size:1.2rem;padding:6px 18px;background:#10142acc;color:var(--paper);border:1px solid var(--mist);border-radius:30px;cursor:pointer}
+nav{position:fixed;inset:0 0 auto;z-index:2;display:flex;flex-direction:column;gap:12px;padding:70px 0 26px;background:#10142ad9;backdrop-filter:blur(8px);transform:translateY(-105%);visibility:hidden;transition:.35s}
+nav.open{transform:none;visibility:visible}nav a{font-size:1.8rem;color:var(--paper);text-decoration:none}nav a[aria-current],nav a:hover{color:var(--flame)}
+.hero{position:relative;min-height:100vh;padding:14vh 20px 260px;overflow:hidden}
+.moon{position:absolute;top:6%;left:10%;width:110px;aspect-ratio:1;border-radius:50%;background:var(--paper);box-shadow:0 0 60px 15px #ece6d655}
+.hero h1,.hero p,.hero .btn{position:relative}
+.btn{display:inline-block;font-size:1.3rem;padding:10px 28px;background:var(--flame);color:var(--night);border:0;border-radius:40px 40px 6px 6px;text-decoration:none;cursor:pointer}
+.keep{position:absolute;bottom:0;left:50%;translate:-50%;width:min(720px,100%);height:230px}
+.keep i{position:absolute;bottom:0;background:#070914;height:55%;width:24%;left:38%;clip-path:polygon(0 12%,20% 12%,20% 0,40% 0,40% 12%,60% 12%,60% 0,80% 0,80% 12%,100% 12%,100% 100%,0 100%)}
+.keep i:nth-child(2){left:8%;width:13%;height:85%}.keep i:nth-child(3){left:79%;width:13%;height:100%}
+.keep i:nth-child(4){left:20%;width:20%;height:35%}.keep i:nth-child(5){left:61%;width:20%;height:35%}
+.keep i::after{content:"";position:absolute;left:calc(50% - 7px);top:40%;width:14px;height:26px;border-radius:7px 7px 0 0;background:var(--flame);animation:flicker 4s infinite}
+.keep i:nth-child(even)::after{animation-delay:1.7s}
+@keyframes flicker{50%{opacity:.55}53%{opacity:.9}56%{opacity:.35}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.cards>a,.cards>div:not(.ph),blockquote{margin:0;padding:26px 20px;background:var(--stone);border-radius:120px 120px 8px 8px;padding-top:50px;color:var(--paper);text-decoration:none;border:1px solid #a9b4d644}
+.cards>a:hover{border-color:var(--flame)}cite{display:block;color:var(--mist);margin-top:8px}
+.ph{display:grid;place-items:center;min-height:240px;border:2px dashed var(--mist);border-radius:8px;color:var(--mist);margin-top:20px}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;border:8px double var(--mist);margin:30px 0}
+.room{min-height:110px;font-size:1.4rem;background:var(--stone);color:var(--mist);border:0;cursor:pointer;transition:.4s}
+.r0,.r4{grid-column:span 2}
+.room:hover{color:var(--paper)}.room[aria-pressed=true]{background:radial-gradient(circle,#ffb347,#6b3d24 75%);color:#fff}
+.story{background:var(--paper);color:var(--night);padding:10px 24px 20px;border-radius:6px}
+form{display:grid;gap:14px;max-width:420px;margin:auto;text-align:left}
+input,select{display:block;width:100%;padding:10px;font:inherit;background:var(--stone);color:var(--paper);border:1px solid var(--mist);border-radius:6px;color-scheme:dark}
+.price{color:var(--flame);font-size:1.4rem;text-align:center}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:12px;border-bottom:1px solid #a9b4d655}
+details{background:var(--stone);padding:14px 18px;margin:8px 0;border-radius:6px;text-align:left}summary{cursor:pointer}
+footer{padding:40px 20px;background:#070914;color:var(--mist)}
+:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+@media(max-width:600px){.plan{grid-template-columns:1fr 1fr}.r0,.r4{grid-column:span 1}.moon{width:60px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
