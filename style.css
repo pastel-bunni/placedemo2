@@ -85,3 +85,9 @@ footer{background:transparent;padding-bottom:250px}
   0%{opacity:0;translate:0 20px;filter:blur(6px)}
   100%{opacity:1;translate:0 0;filter:blur(0)}
 }
+
+/* tighter hero and pill buttons */
+.hero{min-height:0;padding:12vh 20px 20px}
+.hero+main>section:first-child{margin-top:30px}
+.btn{border-radius:40px;background:#10142acc;color:var(--paper);border:1px solid #7fbf7a;padding:10px 30px}
+.btn:hover{background:#2c4a32;box-shadow:0 0 18px #7fbf7a66}
