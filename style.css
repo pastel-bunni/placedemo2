@@ -70,7 +70,6 @@ h1{color:#d9f2d0;text-shadow:0 0 18px #7fbf7a88,3px 4px 0 #000}
 .ph{border-style:ridge;border-width:8px;border-color:#5b4630;rotate:.8deg}
 @media(prefers-reduced-motion:reduce){.bat,.ghost,.hero::after{display:none}}
 
-/* bottom scenery */
 .scene{position:fixed;left:0;right:0;bottom:0;height:230px;z-index:-1;pointer-events:none}
 .grave{width:auto;min-width:72px;text-align:center}
 footer{background:transparent;padding-bottom:250px}
@@ -86,11 +85,9 @@ footer{background:transparent;padding-bottom:250px}
   100%{opacity:1;translate:0 0;filter:blur(0)}
 }
 
-/* tighter hero and pill buttons */
 .hero{min-height:0;padding:12vh 20px 20px}
 .hero+main>section:first-child{margin-top:30px}
 .btn{border-radius:40px;background:#10142acc;color:var(--paper);border:1px solid #7fbf7a;padding:10px 30px}
 .btn:hover{background:#2c4a32;box-shadow:0 0 18px #7fbf7a66}
 
-/* upright gravestones */
 .grave{rotate:0deg}
