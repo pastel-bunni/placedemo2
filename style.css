@@ -39,6 +39,7 @@ footer{padding:40px 20px;background:#070914;color:var(--mist)}
 @media(max-width:600px){.plan{grid-template-columns:1fr 1fr}.r0,.r4{grid-column:span 1}.moon{width:60px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+/* haunted extras */
 :root{--night:#0b0d14;--stone:#211c2c;--flame:#e8a23d}
 body{background:var(--night) linear-gradient(var(--night),#1a2320) fixed}
 h1,h2{font-family:Creepster,"Grenze Gotisch",cursive;font-weight:400;letter-spacing:.04em}
@@ -68,3 +69,21 @@ h1{color:#d9f2d0;text-shadow:0 0 18px #7fbf7a88,3px 4px 0 #000}
 .btn:hover{animation:shake .3s 2}@keyframes shake{25%{rotate:-3deg}75%{rotate:3deg}}
 .ph{border-style:ridge;border-width:8px;border-color:#5b4630;rotate:.8deg}
 @media(prefers-reduced-motion:reduce){.bat,.ghost,.hero::after{display:none}}
+
+/* bottom scenery */
+.scene{position:fixed;left:0;right:0;bottom:0;height:230px;z-index:-1;pointer-events:none}
+.grave{width:auto;min-width:72px;text-align:center}
+footer{background:transparent;padding-bottom:250px}
+
+.eyes{animation:none;opacity:0;transition:opacity .4s}
+.eyes.open{opacity:1}
+.grave{width:96px;padding:20px 6px 8px;font-size:1.05rem}
+
+.fade{opacity:0}
+.fade.seen{animation:materialise 1.4s ease-out both}
+@keyframes materialise{
+  0%{opacity:0;translate:0 35px;filter:blur(10px)}
+  40%{opacity:.7}
+  50%{opacity:.25}
+  100%{opacity:1;translate:0 0;filter:blur(0)}
+}
