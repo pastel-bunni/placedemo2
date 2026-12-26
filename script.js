@@ -116,7 +116,7 @@ document.querySelectorAll('.cards>:not(.ph), .story, details, table, form').forE
   el.style.clipPath = `polygon(${[...top, ...right, ...bottom, ...left]})`;
 });
 
-const frames = [...document.querySelectorAll('.ph')];
+const frames = [...document.querySelectorAll('.ph')].filter(f => !f.closest('.cards'));
 function slip() {
   if (!scrollY) return;
   const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 5;
