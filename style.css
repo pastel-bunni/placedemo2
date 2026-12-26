@@ -43,7 +43,7 @@ footer{padding:40px 20px;background:#070914;color:var(--mist)}
 body{background:var(--night) linear-gradient(var(--night),#1a2320) fixed}
 h1,h2{font-family:Creepster,"Grenze Gotisch",cursive;font-weight:400;letter-spacing:.04em}
 h1{color:#d9f2d0;text-shadow:0 0 18px #7fbf7a88,3px 4px 0 #000}
-.web{position:absolute;top:0;width:190px;height:190px;pointer-events:none;opacity:.45;
+.web{position:fixed;top:0;width:190px;height:190px;pointer-events:none;opacity:.45;
  background:repeating-radial-gradient(circle at 0 0,transparent 0 26px,#cfd3e0 27px,transparent 28px),repeating-conic-gradient(from 90deg at 0 0,#cfd3e0 0 .4deg,transparent .4deg 15deg);
  mask:radial-gradient(circle at 0 0,#000 55%,transparent 72%)}
 .web.left{left:0}.web.right{right:0;scale:-1 1}
