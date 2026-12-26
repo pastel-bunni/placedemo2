@@ -115,3 +115,18 @@ document.querySelectorAll('.cards>:not(.ph), .story, details, table, form').forE
   }
   el.style.clipPath = `polygon(${[...top, ...right, ...bottom, ...left]})`;
 });
+
+const frames = [...document.querySelectorAll('.ph')];
+function slip() {
+  if (!scrollY) return;
+  const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 5;
+  frames.forEach(f => {
+    if (atEnd || f.getBoundingClientRect().top < innerHeight * 0.35) f.classList.add('slipped');
+  });
+}
+addEventListener('scroll', slip, { passive: true });
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+rooms.forEach(room => room.addEventListener('click', () => {
+  document.querySelector('.story').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+}));
