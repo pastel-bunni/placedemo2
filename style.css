@@ -112,3 +112,11 @@ th,td{border-bottom-color:#8a5a2366}
 
 .cards>a:hover{filter:brightness(1.1)}
 .cards>a:focus-visible{box-shadow:inset 0 0 0 10px var(--flame)}
+
+main .ph.ph{position:relative;rotate:0deg;transform-origin:8% 0}
+main .ph.slipped{rotate:2.5deg;animation:slip .9s ease-in both}
+main .cards>.ph.slipped{rotate:4deg}
+@keyframes slip{0%{rotate:0deg}45%{rotate:4.5deg}65%{rotate:1.5deg}82%{rotate:3.2deg}100%{rotate:2.5deg}}
+main .cards>.ph.slipped{animation-name:slip-small}
+@keyframes slip-small{0%{rotate:0deg}45%{rotate:6.5deg}65%{rotate:2.5deg}82%{rotate:5deg}100%{rotate:4deg}}
+main .ph.slipped.fade.seen{animation:materialise .6s ease-out both}
